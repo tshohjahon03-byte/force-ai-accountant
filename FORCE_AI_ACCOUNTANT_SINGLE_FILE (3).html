@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0b0d">
+<meta name="description" content="FORCE AI ACCOUNTANT — помощник предпринимателя Казахстана">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{--bg:#09090b;--panel:#131316;--panel2:#19191d;--gold:#d6b15e;--gold2:#f0d58b;--text:#f4f1e9;--muted:#96949a;--line:#29282b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif}.shell{display:flex;min-height:100vh}.sidebar{width:245px;background:#0d0d0f;border-right:1px solid var(--line);padding:28px 18px;display:flex;flex-direction:column;flex-shrink:0}.brand{display:flex;align-items:center;gap:12px;padding:0 10px 42px}.crown{font-size:35px;color:var(--gold)}.brand b{display:block;letter-spacing:4px;font:800 20px Manrope}.brand small{font-size:9px;letter-spacing:3px;color:var(--gold)}nav{display:grid;gap:8px}.nav{background:none;border:0;color:#aaa8ad;text-align:left;padding:14px;border-radius:10px;font-size:14px;cursor:pointer}.nav span{margin-left:10px}.nav.active,.nav:hover{background:#211d14;color:var(--gold2)}.side-bottom{margin-top:auto;color:#888;font-size:12px;display:flex;align-items:center;gap:8px;padding:12px}.side-bottom small{margin-left:auto}.status-dot{width:7px;height:7px;border-radius:50%;background:#b99a4c}main{max-width:1450px;width:100%;padding:0 5.5% 28px;margin:auto}header{height:78px;display:flex;justify-content:flex-end;align-items:center;border-bottom:1px solid var(--line);margin-bottom:38px}.topright{display:flex;align-items:center;gap:16px}select,input,textarea{background:#0d0d0f;color:var(--text);border:1px solid #343238;border-radius:9px;padding:12px;font:inherit;width:100%;outline:none}select:focus,input:focus,textarea:focus{border-color:var(--gold)}#lang{width:auto;padding:8px 12px}.user-chip{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#2b2417;color:var(--gold);font-weight:bold}.page{display:none}.page.show{display:block}.eyebrow{font-size:10px;letter-spacing:3px;color:var(--gold);font-weight:700;margin-bottom:14px}h1,h2,h3{font-family:Manrope,sans-serif}h1{font-size:clamp(32px,4vw,52px);line-height:1.12;margin:0 0 14px;letter-spacing:-1.7px}h1 em{font-style:normal;color:var(--gold)}p{line-height:1.65}.muted{color:var(--muted)}.hero{position:relative;overflow:hidden;border:1px solid #373027;border-radius:20px;padding:55px 6%;background:radial-gradient(ellipse at 85% 45%,#44351c 0%,#1b1711 28%,#121214 70%);min-height:335px}.hero h1{font-size:clamp(38px,5vw,62px)}.hero p{color:#b8b4aa;max-width:440px;margin-bottom:26px}.hero-orb{position:absolute;right:12%;top:12%;font-size:190px;color:#d6b15e18;text-shadow:0 0 70px #d6b15e22}.gold-btn{background:linear-gradient(135deg,#f0d58b,#b58b38);border:0;border-radius:9px;padding:13px 19px;color:#16130d;font-weight:800;cursor:pointer}.gold-btn:hover{filter:brightness(1.08)}.section-head{display:flex;justify-content:space-between;align-items:end;margin:38px 0 18px}.section-head h2{margin:0;font-size:25px}.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.tile{text-align:left;position:relative;min-height:160px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;color:var(--text);cursor:pointer}.tile:hover{border-color:#8e713a;transform:translateY(-2px)}.tile-icon{display:block;color:var(--gold);font-size:24px;margin-bottom:18px}.tile b,.tile small{display:block}.tile b{font-size:14px}.tile small{color:var(--muted);margin-top:7px;font-size:11px}.tile i{position:absolute;right:17px;top:17px;color:var(--gold);font-style:normal}.notice{display:flex;gap:14px;background:#17140f;border:1px solid #3c3220;border-radius:12px;padding:15px 18px;margin-top:24px;font-size:12px;color:#bcb5a6;line-height:1.6}.notice b{color:var(--gold2);white-space:nowrap}.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:25px;margin-top:24px;max-width:900px}.panel label{display:block;color:#c7c2b7;font-size:12px;margin:0 0 8px}.panel>select{margin-bottom:20px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:17px;margin:16px 0 20px}.form-grid input,.form-grid select{margin-top:0}.results{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px}.results div{background:#1d1b17;border:1px solid #41351f;border-radius:10px;padding:15px}.results small{display:block;color:#aaa18f;font-size:11px;margin-bottom:9px}.results strong{font:700 21px Manrope;color:var(--gold2)}.fineprint{font-size:11px;color:#89868a;line-height:1.55;margin-top:18px}.chat-panel{padding:18px}.chat-log{min-height:230px;max-height:380px;overflow:auto;display:flex;flex-direction:column;gap:12px;padding:8px}.bot-msg,.user-msg{max-width:85%;padding:13px 15px;border-radius:12px;font-size:13px;line-height:1.6}.bot-msg{background:#24221d;border:1px solid #393124;align-self:flex-start}.user-msg{background:#4b3a1c;color:#fff0c9;align-self:flex-end}.suggestions{display:flex;gap:8px;flex-wrap:wrap;padding:10px 5px}.chip{background:#1c1a17;border:1px solid #51432a;border-radius:30px;padding:8px 12px;color:#d8c18b;font-size:11px;cursor:pointer}.chat-input{display:flex;gap:10px}.send-btn{background:var(--gold);border:0;border-radius:9px;width:48px;font-size:20px;cursor:pointer}.outline-btn{background:transparent;border:1px solid var(--gold);color:var(--gold);border-radius:9px;padding:11px 16px;cursor:pointer;margin-top:12px}textarea{margin-top:18px;resize:vertical}.guide-list article{padding:10px 0 18px;border-bottom:1px solid var(--line)}.guide-list article:last-child{border:0}.guide-list h3{color:var(--gold2);font-size:17px}.guide-list p{font-size:13px;color:#c0bdba}.guide-list small{color:#888;font-size:10px}.guide-list a{color:var(--gold2)}footer{border-top:1px solid var(--line);margin-top:55px;padding-top:18px;color:#666;font-size:10px;letter-spacing:1px}footer span{color:var(--gold)}.mobile-brand{display:none}
+@media(max-width:900px){.sidebar{width:205px}.tiles{grid-template-columns:repeat(2,1fr)}main{padding:0 3% 25px}}
+@media(max-width:650px){.shell{display:block}.sidebar{width:100%;height:auto;padding:12px 14px;border-right:0;border-bottom:1px solid var(--line)}.brand{display:none}nav{display:flex;overflow:auto;gap:4px}.nav{white-space:nowrap;padding:10px 12px;font-size:12px}.nav span{margin-left:5px}.side-bottom{display:none}main{padding:0 16px 25px}header{height:55px;margin-bottom:20px}.mobile-brand{display:block;margin-right:auto;font:800 15px Manrope;letter-spacing:2px;color:var(--gold)}.mobile-brand span{font-size:9px;letter-spacing:1px;color:#aaa} .hero{padding:34px 24px;min-height:310px}.hero-orb{right:-10%;top:24%;font-size:135px}.tiles{gap:9px}.tile{padding:14px;min-height:145px}.tile b{font-size:12px}.tile small{font-size:10px}.form-grid{grid-template-columns:1fr}.results{grid-template-columns:1fr}.results strong{font-size:19px}.panel{padding:17px}.notice{display:block}.notice b{display:block;margin-bottom:5px}}
+
+</style>
+<title>FORCE AI ACCOUNTANT</title>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="crown">♛</div><div><b>FORCE</b><small>AI ACCOUNTANT</small></div></div>
+    <nav>
+      <button class="nav active" data-page="home">⌂ <span data-i18n="navHome">Главная</span></button>
+      <button class="nav" data-page="tax">▤ <span data-i18n="navTax">Налоговый калькулятор</span></button>
+      <button class="nav" data-page="assistant">✦ <span data-i18n="navAI">ИИ-помощник</span></button>
+      <button class="nav" data-page="docs">▧ <span data-i18n="navDocs">Документы</span></button>
+      <button class="nav" data-page="guide">ⓘ <span data-i18n="navGuide">Справочник</span></button>
+    </nav>
+    <div class="side-bottom"><span class="status-dot"></span><span data-i18n="localMode">Локальная версия</span><small>v1.0</small></div>
+  </aside>
+  <main>
+    <header><div class="mobile-brand">♛ FORCE <span>AI ACCOUNTANT</span></div><div class="topright">
+      <select id="lang" aria-label="Language"><option value="ru">RU</option><option value="kk">ҚАЗ</option></select>
+      <span class="user-chip">F</span>
+    </div></header>
+
+    <section class="page show" id="home">
+      <div class="hero">
+        <div class="eyebrow">KAZAKHSTAN • BUSINESS INTELLIGENCE</div>
+        <h1><span data-i18n="welcome">Ваш бизнес.</span><br><em data-i18n="control">Под контролем.</em></h1>
+        <p data-i18n="heroText">Инструменты для налогов, учёта и повседневных задач предпринимателя.</p>
+        <button class="gold-btn" data-goto="tax" data-i18n="startCalc">Открыть калькулятор →</button>
+        <div class="hero-orb">♛</div>
+      </div>
+      <div class="section-head"><div><div class="eyebrow">WORKSPACE</div><h2 data-i18n="tools">Рабочие инструменты</h2></div><span class="muted">01 / 04</span></div>
+      <div class="tiles">
+        <button class="tile" data-goto="tax"><span class="tile-icon">▤</span><b data-i18n="tileTax">Налоги и расчёты</b><small data-i18n="tileTaxSub">Расчёт по выбранному режиму</small><i>↗</i></button>
+        <button class="tile" data-goto="assistant"><span class="tile-icon">✦</span><b data-i18n="tileAI">ИИ-консультант</b><small data-i18n="tileAISub">Ответы на типовые вопросы</small><i>↗</i></button>
+        <button class="tile" data-goto="docs"><span class="tile-icon">▧</span><b data-i18n="tileDocs">Документы</b><small data-i18n="tileDocsSub">Подготовка шаблонов</small><i>↗</i></button>
+        <button class="tile" data-goto="guide"><span class="tile-icon">ⓘ</span><b data-i18n="tileGuide">База знаний</b><small data-i18n="tileGuideSub">Основы налогов РК</small><i>↗</i></button>
+      </div>
+      <div class="notice"><b data-i18n="important">Важно</b><span data-i18n="noticeText">Это первая локальная версия. Перед сдачей отчётности сверяйте расчёты с КГД и бухгалтером. Автоматическое подключение к государственным системам и облачный ИИ пока не подключены.</span></div>
+    </section>
+
+    <section class="page" id="tax">
+      <div class="eyebrow">CALCULATOR / KZ 2026</div><h1 data-i18n="taxTitle">Налоговый калькулятор</h1>
+      <p class="muted" data-i18n="taxIntro">Ориентировочный расчёт для режима упрощённой декларации.</p>
+      <div class="panel">
+        <label data-i18n="regime">Налоговый режим</label>
+        <select id="regime"><option value="simplified">Упрощённая декларация</option><option value="self">Самозанятый</option><option value="general">Общеустановленный режим — оценка не рассчитывается</option></select>
+        <div class="form-grid">
+          <div><label for="income" data-i18n="income">Доход за период (₸)</label><input id="income" type="number" min="0" value="1000000"></div>
+          <div><label for="rate" data-i18n="rate">Ставка налога (%)</label><input id="rate" type="number" min="0" max="100" step="0.1" value="4"></div>
+          <div><label for="period" data-i18n="period">Период</label><select id="period"><option value="6">Полугодие</option><option value="1">Месяц (оценка)</option></select></div>
+          <div><label for="vat" data-i18n="vat">Добавить НДС к цене?</label><select id="vat"><option value="no">Нет</option><option value="yes">Да — 16%</option></select></div>
+        </div>
+        <button class="gold-btn" id="calculate" data-i18n="calculate">Рассчитать</button>
+        <div class="results" id="results"><div><small data-i18n="taxAmount">Расчётный налог</small><strong id="taxResult">40 000 ₸</strong></div><div><small data-i18n="afterTax">Остаток после налога</small><strong id="netResult">960 000 ₸</strong></div><div><small data-i18n="vatAmount">НДС сверху (если выбран)</small><strong id="vatResult">0 ₸</strong></div></div>
+        <p class="fineprint" data-i18n="taxDisclaimer">Расчёт упрощённый: не учитывает местные корректировки ставки, ограничения режима, льготы, удержания и индивидуальные обстоятельства. Ставка 4% является базовой для режима упрощённой декларации; маслихаты могут менять её в установленных пределах.</p>
+      </div>
+    </section>
+
+    <section class="page" id="assistant">
+      <div class="eyebrow">FORCE INTELLIGENCE</div><h1 data-i18n="aiTitle">ИИ-помощник бухгалтера</h1>
+      <p class="muted" data-i18n="aiIntro">Задайте вопрос по ИП, ТОО, налогам или первичным документам.</p>
+      <div class="panel chat-panel"><div class="chat-log" id="chatLog"><div class="bot-msg" data-i18n="botWelcome">Здравствуйте! Я помощник FORCE. Пока работаю в демонстрационном режиме с базовыми справочными подсказками. Напишите вопрос или выберите тему ниже.</div></div>
+      <div class="suggestions"><button class="chip" data-question="Как работает упрощённая декларация в Казахстане в 2026 году?">Упрощёнка 2026</button><button class="chip" data-question="Какие документы нужны для открытия ИП?">Открытие ИП</button><button class="chip" data-question="Когда сдавать форму 910.00?">Форма 910.00</button></div>
+      <div class="chat-input"><input id="question" placeholder="Напишите ваш вопрос..." data-placeholder="ask"><button class="send-btn" id="send">➤</button></div>
+      <p class="fineprint" data-i18n="aiDisclaimer">Это не подключённая облачная языковая модель: ответы формируются по встроенным подсказкам. Для настоящего ИИ нужен защищённый сервер и API-ключ; не вводите ИИН, пароли, ЭЦП или банковские данные.</p></div>
+    </section>
+
+    <section class="page" id="docs">
+      <div class="eyebrow">DOCUMENT STUDIO</div><h1 data-i18n="docsTitle">Подготовка документов</h1>
+      <p class="muted" data-i18n="docsIntro">Создайте черновик типового документа и скопируйте его.</p>
+      <div class="panel">
+        <label data-i18n="docType">Тип документа</label><select id="docType"><option value="invoice">Счёт на оплату</option><option value="act">Акт выполненных работ</option><option value="request">Заявление / обращение (черновик)</option></select>
+        <div class="form-grid">
+          <div><label data-i18n="company">Компания / ИП</label><input id="company" placeholder="Наименование"></div>
+          <div><label data-i18n="client">Клиент</label><input id="client" placeholder="Наименование клиента"></div>
+          <div><label data-i18n="service">Товар / услуга</label><input id="service" placeholder="Описание"></div>
+          <div><label data-i18n="amount">Сумма (₸)</label><input id="amount" type="number" min="0" placeholder="0"></div>
+        </div>
+        <button class="gold-btn" id="makeDoc" data-i18n="createDoc">Создать черновик</button>
+        <textarea id="docOutput" rows="10" placeholder="Здесь появится документ..." data-placeholder="docPlaceholder"></textarea>
+        <button class="outline-btn" id="copyDoc" data-i18n="copy">Копировать текст</button>
+      </div>
+    </section>
+
+    <section class="page" id="guide">
+      <div class="eyebrow">KNOWLEDGE BASE / KZ</div><h1 data-i18n="guideTitle">Справочник Казахстана</h1>
+      <div class="panel guide-list">
+        <article><h3>Упрощённая декларация</h3><p>В 2026 году базовая ставка составляет 4% от объекта налогообложения. Местные представительные органы вправе корректировать ставку в пределах, установленных Налоговым кодексом. Период — полугодие; декларация — до 15-го числа второго месяца после периода, уплата — до 25-го числа этого месяца.</p><small>Источник: КГД МФ РК, публикация 19.11.2026.</small></article>
+        <article><h3>НДС</h3><p>Базовая ставка НДС с 1 января 2026 года — 16%. Применимость регистрации и исключения зависят от статуса и вида деятельности.</p><small>Источник: Налоговый кодекс РК и официальные разъяснения.</small></article>
+        <article><h3>Новый Налоговый кодекс</h3><p>С 1 января 2026 года действует Налоговый кодекс РК от 18 июля 2025 года № 214-VIII. Старые режимы были пересмотрены. Проверяйте актуальные условия и список запрещённых видов деятельности.</p><small>Источник: Комитет государственных доходов МФ РК.</small></article>
+        <article><h3>Официальные ресурсы</h3><p><a href="https://kgd.gov.kz/" target="_blank" rel="noreferrer">Комитет государственных доходов</a> · <a href="https://egov.kz/" target="_blank" rel="noreferrer">eGov.kz</a> · <a href="https://adilet.zan.kz/" target="_blank" rel="noreferrer">Әділет</a></p></article>
+      </div>
+    </section>
+    <footer>© 2026 FORCE CONSULTING KZ <span>•</span> FORCE AI ACCOUNTANT v1.0</footer>
+  </main>
+</div>
+<script>
+const $ = s => document.querySelector(s);
+const pages = [...document.querySelectorAll('.page')];
+function showPage(id){pages.forEach(p=>p.classList.toggle('show',p.id===id));document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+document.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.goto)));
+const fmt = n => new Intl.NumberFormat('ru-RU',{maximumFractionDigits:2}).format(n)+' ₸';
+function calc(){const income=Math.max(0,Number($('#income').value)||0),rate=Math.max(0,Math.min(100,Number($('#rate').value)||0));const regime=$('#regime').value;let tax=0;if(regime==='simplified')tax=income*rate/100;else if(regime==='self')tax=income*.04;$('#taxResult').textContent=regime==='general'?'Требуется расчёт специалиста':fmt(tax);$('#netResult').textContent=regime==='general'?'—':fmt(income-tax);$('#vatResult').textContent=$('#vat').value==='yes'?fmt(income*.16):fmt(0);if(regime==='general')$('#results').classList.add('disabled');else $('#results').classList.remove('disabled');}
+$('#calculate').addEventListener('click',calc);['income','rate','regime','vat'].forEach(id=>$('#'+id).addEventListener('change',calc));calc();
+const replies=[
+[/упрощ|910|декларац/i,'В 2026 году режим на основе упрощённой декларации доступен ИП и резидентам-юрлицам при соблюдении условий Налогового кодекса. Базовая ставка — 4% от объекта налогообложения, но маслихат может её корректировать. Период — полугодие. Декларация подаётся до 15-го числа второго месяца после полугодия, налог уплачивается до 25-го числа. Проверьте вид деятельности и ограничения режима.'],
+[/ип|индивидуальн.*предприним/i,'Для регистрации ИП в Казахстане обычно подают уведомление о начале деятельности через eGov/eLicense или приложение банка, выбирают вид деятельности и налоговый режим. Перед подачей проверьте актуальные условия и допустимость выбранного режима.'],
+[/тоо|тoo|товариществ/i,'Для ТОО понадобятся сведения об учредителях, наименование, юридический адрес, руководитель и решение/устав в зависимости от структуры. После регистрации нужно определить налоговый режим, учётную политику и обязанности по НДС и работникам.'],
+[/ндс|vat/i,'Базовая ставка НДС в Казахстане с 1 января 2026 года — 16%. Обязанность по постановке на учёт зависит от оборота, вида деятельности и исключений. Уточните ситуацию по официальным правилам КГД.'],
+[/документ|сч[её]т|акт/i,'В разделе «Документы» можно сформировать черновик счёта, акта или обращения. Перед использованием проверьте реквизиты, основания и требования контрагента.'],
+[/зарплат|сотрудник|работник/i,'Расчёт зарплаты зависит от статуса работника, вычетов, социальных платежей и предельных баз. Для точного расчёта нужны дата начисления, сумма, резидентство и применимые вычеты.']
+];
+function answer(q){for(const [re,a] of replies)if(re.test(q))return a;return 'Я пока не подключён к облачной ИИ-модели и не могу надёжно разобрать этот вопрос. Попробуйте уточнить: ИП или ТОО, налоговый режим, период и вид операции. Для официального подтверждения используйте kgd.gov.kz или обратитесь к бухгалтеру.';}
+function sendQuestion(q){if(!q.trim())return;const log=$('#chatLog');const u=document.createElement('div');u.className='user-msg';u.textContent=q;log.append(u);const b=document.createElement('div');b.className='bot-msg';b.textContent=answer(q);log.append(b);$('#question').value='';log.scrollTop=log.scrollHeight;}
+$('#send').addEventListener('click',()=>sendQuestion($('#question').value));$('#question').addEventListener('keydown',e=>{if(e.key==='Enter')sendQuestion($('#question').value)});document.querySelectorAll('[data-question]').forEach(b=>b.addEventListener('click',()=>sendQuestion(b.dataset.question)));
+$('#makeDoc').addEventListener('click',()=>{const company=$('#company').value||'________________',client=$('#client').value||'________________',service=$('#service').value||'________________',amount=Number($('#amount').value)||0,date=new Date().toLocaleDateString('ru-RU');let out='';if($('#docType').value==='invoice')out=`СЧЁТ НА ОПЛАТУ\\nДата: ${date}\\nПоставщик: ${company}\\nПлательщик: ${client}\\nОснование: ${service}\\nСумма к оплате: ${fmt(amount)}\\n\\nРеквизиты и подписи: __________________`;else if($('#docType').value==='act')out=`АКТ ВЫПОЛНЕННЫХ РАБОТ (ЧЕРНОВИК)\\nДата: ${date}\\nИсполнитель: ${company}\\nЗаказчик: ${client}\\nВыполненные работы/услуги: ${service}\\nСтоимость: ${fmt(amount)}\\n\\nСтороны подтверждают выполнение и приёмку после проверки фактических обстоятельств.\\nПодписи: __________________`;else out=`ЗАЯВЛЕНИЕ / ОБРАЩЕНИЕ (ЧЕРНОВИК)\\nДата: ${date}\\nОт: ${company}\\nКому: ${client}\\n\\nТекст обращения по вопросу: ${service}\\n\\nПриложения: __________________\\nПодпись: __________________`;$('#docOutput').value=out;});
+$('#copyDoc').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#docOutput').value);$('#copyDoc').textContent='Скопировано ✓';setTimeout(()=>$('#copyDoc').textContent='Копировать текст',1800)}catch(e){$('#docOutput').select();document.execCommand('copy')}});
+const dict={
+ru:{navHome:'Главная',navTax:'Налоговый калькулятор',navAI:'ИИ-помощник',navDocs:'Документы',navGuide:'Справочник',localMode:'Локальная версия',welcome:'Ваш бизнес.',control:'Под контролем.',heroText:'Инструменты для налогов, учёта и повседневных задач предпринимателя.',startCalc:'Открыть калькулятор →',tools:'Рабочие инструменты',tileTax:'Налоги и расчёты',tileTaxSub:'Расчёт по выбранному режиму',tileAI:'ИИ-консультант',tileAISub:'Ответы на типовые вопросы',tileDocs:'Документы',tileDocsSub:'Подготовка шаблонов',tileGuide:'База знаний',tileGuideSub:'Основы налогов РК',important:'Важно',noticeText:'Это первая локальная версия. Перед сдачей отчётности сверяйте расчёты с КГД и бухгалтером. Автоматическое подключение к государственным системам и облачный ИИ пока не подключены.',taxTitle:'Налоговый калькулятор',taxIntro:'Ориентировочный расчёт для режима упрощённой декларации.',regime:'Налоговый режим',income:'Доход за период (₸)',rate:'Ставка налога (%)',period:'Период',vat:'Добавить НДС к цене?',calculate:'Рассчитать',taxAmount:'Расчётный налог',afterTax:'Остаток после налога',vatAmount:'НДС сверху (если выбран)',taxDisclaimer:'Расчёт упрощённый: не учитывает местные корректировки ставки, ограничения режима, льготы, удержания и индивидуальные обстоятельства. Ставка 4% является базовой для режима упрощённой декларации; маслихаты могут менять её в установленных пределах.',aiTitle:'ИИ-помощник бухгалтера',aiIntro:'Задайте вопрос по ИП, ТОО, налогам или первичным документам.',botWelcome:'Здравствуйте! Я помощник FORCE. Пока работаю в демонстрационном режиме с базовыми справочными подсказками. Напишите вопрос или выберите тему ниже.',aiDisclaimer:'Это не подключённая облачная языковая модель: ответы формируются по встроенным подсказкам. Для настоящего ИИ нужен защищённый сервер и API-ключ; не вводите ИИН, пароли, ЭЦП или банковские данные.',docsTitle:'Подготовка документов',docsIntro:'Создайте черновик типового документа и скопируйте его.',docType:'Тип документа',company:'Компания / ИП',client:'Клиент',service:'Товар / услуга',amount:'Сумма (₸)',createDoc:'Создать черновик',copy:'Копировать текст',guideTitle:'Справочник Казахстана',ask:'Напишите ваш вопрос...',docPlaceholder:'Здесь появится документ...'},
+kk:{navHome:'Басты бет',navTax:'Салық калькуляторы',navAI:'AI көмекші',navDocs:'Құжаттар',navGuide:'Анықтамалық',localMode:'Жергілікті нұсқа',welcome:'Сіздің бизнесіңіз.',control:'Бақылауда.',heroText:'Кәсіпкердің салық, есеп және күнделікті жұмысына арналған құралдар.',startCalc:'Калькуляторды ашу →',tools:'Жұмыс құралдары',tileTax:'Салық және есеп',tileTaxSub:'Таңдалған режим бойынша есептеу',tileAI:'AI кеңесші',tileAISub:'Жиі қойылатын сұрақтарға жауап',tileDocs:'Құжаттар',tileDocsSub:'Үлгілерді дайындау',tileGuide:'Білім базасы',tileGuideSub:'ҚР салық негіздері',important:'Маңызды',noticeText:'Бұл — алғашқы жергілікті нұсқа. Есептілікті тапсырмас бұрын есептерді МКК және бухгалтермен тексеріңіз. Мемлекеттік жүйелер мен бұлттық AI әзірге қосылмаған.',taxTitle:'Салық калькуляторы',taxIntro:'Оңайлатылған декларация режиміне арналған алдын ала есеп.',regime:'Салық режимі',income:'Кезеңдегі кіріс (₸)',rate:'Салық мөлшерлемесі (%)',period:'Кезең',vat:'Бағаға ҚҚС қосу керек пе?',calculate:'Есептеу',taxAmount:'Есептелген салық',afterTax:'Салықтан кейінгі қалдық',vatAmount:'Үстінен ҚҚС (таңдалса)',taxDisclaimer:'Бұл — жеңілдетілген есеп: жергілікті мөлшерлеме өзгерістері, режим шектеулері, жеңілдіктер және жеке жағдайлар ескерілмейді. Оңайлатылған декларацияның базалық мөлшерлемесі 4%, мәслихаттар оны заңда белгіленген шекте өзгерте алады.',aiTitle:'Бухгалтер AI көмекшісі',aiIntro:'ЖК, ЖШС, салық немесе бастапқы құжаттар туралы сұрақ қойыңыз.',botWelcome:'Сәлеметсіз бе! Мен FORCE көмекшісімін. Әзірге анықтамалық кеңестері бар сынақ режимінде жұмыс істеймін. Сұрағыңызды жазыңыз немесе төменнен тақырып таңдаңыз.',aiDisclaimer:'Бұлттық тілдік модель қосылмаған: жауаптар кірістірілген кеңестерден құралады. Нағыз AI үшін қорғалған сервер мен API кілті қажет; ЖСН, құпиясөз, ЭЦҚ немесе банк деректерін енгізбеңіз.',docsTitle:'Құжаттарды дайындау',docsIntro:'Құжат үлгісінің жобасын жасап, көшіріп алыңыз.',docType:'Құжат түрі',company:'Компания / ЖК',client:'Клиент',service:'Тауар / қызмет',amount:'Сома (₸)',createDoc:'Жоба жасау',copy:'Мәтінді көшіру',guideTitle:'Қазақстан анықтамалығы',ask:'Сұрағыңызды жазыңыз...',docPlaceholder:'Құжат осында пайда болады...'}
+};
+function setLang(l){document.documentElement.lang=l;document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n;if(dict[l][k])el.textContent=dict[l][k]});document.querySelectorAll('[data-placeholder]').forEach(el=>{const k=el.dataset.placeholder;if(dict[l][k])el.placeholder=dict[l][k]});}
+$('#lang').addEventListener('change',e=>setLang(e.target.value));
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+
+</script>
+</body></html>
