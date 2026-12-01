@@ -144,11 +144,13 @@ document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',(
 document.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.goto)));
 const fmt = n => new Intl.NumberFormat('ru-RU',{maximumFractionDigits:2}).format(n)+' ₸';
 
+
 function calc(){
   const income = Math.max(0, Number($('#income').value) || 0);
   const rate = Math.max(0, Math.min(100, Number($('#rate').value) || 0));
   const regime = $('#regime').value;
   const socialBase = Math.max(0, Number($('#socialBase').value) || 0);
+  const months = Number($('#period').value) || 1;
 
   let tax = 0;
 
@@ -170,18 +172,47 @@ function calc(){
 
   $('#results').classList.toggle('disabled', regime === 'general');
 
-  const note = $('#calcNote');
-  if (note) {
-    note.textContent =
-      'Расчёт ориентировочный. Социальные платежи, льготы и индивидуальные условия не включены. НДС рассчитывается отдельно и не означает, что ИП обязан его начислять.';
+  // Социальные платежи ИП за себя, 2026 год
+  if (regime === 'self') {
+    ['opvResult','opvrResult','soResult','vosmsResult','socialTotal']
+      .forEach(id => $('#' + id).textContent = 'Отдельный расчёт');
+    return;
   }
+
+  const opvMonth = Math.min(socialBase * 0.10, 425000);
+
+  const opvrMonth = socialBase > 0
+    ? Math.min(Math.max(socialBase * 0.035, 2975), 148750)
+    : 0;
+
+  const soMonth = socialBase > 0
+    ? Math.min(Math.max((socialBase - opvMonth) * 0.05, 4250), 29750)
+    : 0;
+
+  const vosmsMonth = 5950;
+
+  const opv = opvMonth * months;
+  const opvr = opvrMonth * months;
+  const so = soMonth * months;
+  const vosms = vosmsMonth * months;
+
+  $('#opvResult').textContent = fmt(opv);
+  $('#opvrResult').textContent = fmt(opvr);
+  $('#soResult').textContent = fmt(so);
+  $('#vosmsResult').textContent = fmt(vosms);
+
+  $('#socialTotal').textContent =
+    fmt(opv + opvr + so + vosms);
 }
 
 $('#calculate').addEventListener('click', calc);
-['income','rate','regime','vat'].forEach(id =>
+
+['income','rate','regime','vat','socialBase','period'].forEach(id =>
   $('#' + id).addEventListener('change', calc)
 );
+
 calc();
+  
                           
 async function sendQuestion(q){
   if(!q.trim()) return;
