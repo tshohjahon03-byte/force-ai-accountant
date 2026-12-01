@@ -36,7 +36,7 @@ export default async (req) => {
           "x-goog-api-key": apiKey
         },
         body: JSON.stringify({
-          model: "gemini-3.8-flash",
+          model: "gemini-3.5-flash-lite",
   
           input:
           "Ты FORCE AI ACCOUNTANT — помощник предпринимателя Казахстана. " +
