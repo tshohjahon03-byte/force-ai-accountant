@@ -124,11 +124,49 @@ const replies=[
 [/тоо|тoo|товариществ/i,'Для ТОО понадобятся сведения об учредителях, наименование, юридический адрес, руководитель и решение/устав в зависимости от структуры. После регистрации нужно определить налоговый режим, учётную политику и обязанности по НДС и работникам.'],
 [/ндс|vat/i,'Базовая ставка НДС в Казахстане с 1 января 2026 года — 16%. Обязанность по постановке на учёт зависит от оборота, вида деятельности и исключений. Уточните ситуацию по официальным правилам КГД.'],
 [/документ|сч[её]т|акт/i,'В разделе «Документы» можно сформировать черновик счёта, акта или обращения. Перед использованием проверьте реквизиты, основания и требования контрагента.'],
-[/зарплат|сотрудник|работник/i,'Расчёт зарплаты зависит от статуса работника, вычетов, социальных платежей и предельных баз. Для точного расчёта нужны дата начисления, сумма, резидентство и применимые вычеты.']
-];
-function answer(q){for(const [re,a] of replies)if(re.test(q))return a;return 'Я пока не подключён к облачной ИИ-модели и не могу надёжно разобрать этот вопрос. Попробуйте уточнить: ИП или ТОО, налоговый режим, период и вид операции. Для официального подтверждения используйте kgd.gov.kz или обратитесь к бухгалтеру.';}
-function sendQuestion(q){if(!q.trim())return;const log=$('#chatLog');const u=document.createElement('div');u.className='user-msg';u.textContent=q;log.append(u);const b=document.createElement('div');b.className='bot-msg';b.textContent=answer(q);log.append(b);$('#question').value='';log.scrollTop=log.scrollHeight;}
-$('#send').addEventListener('click',()=>sendQuestion($('#question').value));$('#question').addEventListener('keydown',e=>{if(e.key==='Enter')sendQuestion($('#question').value)});document.querySelectorAll('[data-question]').forEach(b=>b.addEventListener('click',()=>sendQuestion(b.dataset.question)));
+
+async function sendQuestion(q){
+  if(!q.trim()) return;
+
+  const log = $('#chatLog');
+
+  const u = document.createElement('div');
+  u.className = 'user-msg';
+  u.textContent = q;
+  log.append(u);
+
+  const b = document.createElement('div');
+  b.className = 'bot-msg';
+  b.textContent = 'Думаю...';
+  log.append(b);
+
+  $('#question').value = '';
+  log.scrollTop = log.scrollHeight;
+
+  try {
+    const response = await fetch('/.netlify/functions/chat', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ message: q })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || 'Ошибка сервера');
+    }
+
+    b.textContent = data.reply || 'Ответ не получен';
+
+  } catch (error) {
+    b.textContent = 'Ошибка: ' + error.message;
+  }
+
+  log.scrollTop = log.scrollHeight;
+    }
+      $('#send').addEventListener('click',()=>sendQuestion($('#question').value));$('#question').addEventListener('keydown',e=>{if(e.key==='Enter')sendQuestion($('#question').value)});document.querySelectorAll('[data-question]').forEach(b=>b.addEventListener('click',()=>sendQuestion(b.dataset.question)));
 $('#makeDoc').addEventListener('click',()=>{const company=$('#company').value||'________________',client=$('#client').value||'________________',service=$('#service').value||'________________',amount=Number($('#amount').value)||0,date=new Date().toLocaleDateString('ru-RU');let out='';if($('#docType').value==='invoice')out=`СЧЁТ НА ОПЛАТУ\\nДата: ${date}\\nПоставщик: ${company}\\nПлательщик: ${client}\\nОснование: ${service}\\nСумма к оплате: ${fmt(amount)}\\n\\nРеквизиты и подписи: __________________`;else if($('#docType').value==='act')out=`АКТ ВЫПОЛНЕННЫХ РАБОТ (ЧЕРНОВИК)\\nДата: ${date}\\nИсполнитель: ${company}\\nЗаказчик: ${client}\\nВыполненные работы/услуги: ${service}\\nСтоимость: ${fmt(amount)}\\n\\nСтороны подтверждают выполнение и приёмку после проверки фактических обстоятельств.\\nПодписи: __________________`;else out=`ЗАЯВЛЕНИЕ / ОБРАЩЕНИЕ (ЧЕРНОВИК)\\nДата: ${date}\\nОт: ${company}\\nКому: ${client}\\n\\nТекст обращения по вопросу: ${service}\\n\\nПриложения: __________________\\nПодпись: __________________`;$('#docOutput').value=out;});
 $('#copyDoc').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#docOutput').value);$('#copyDoc').textContent='Скопировано ✓';setTimeout(()=>$('#copyDoc').textContent='Копировать текст',1800)}catch(e){$('#docOutput').select();document.execCommand('copy')}});
 const dict={
