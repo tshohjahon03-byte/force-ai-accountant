@@ -116,9 +116,45 @@ function showPage(id){pages.forEach(p=>p.classList.toggle('show',p.id===id));doc
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
 document.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.goto)));
 const fmt = n => new Intl.NumberFormat('ru-RU',{maximumFractionDigits:2}).format(n)+' ₸';
-function calc(){const income=Math.max(0,Number($('#income').value)||0),rate=Math.max(0,Math.min(100,Number($('#rate').value)||0));const regime=$('#regime').value;let tax=0;if(regime==='simplified')tax=income*rate/100;else if(regime==='self')tax=income*.04;$('#taxResult').textContent=regime==='general'?'Требуется расчёт специалиста':fmt(tax);$('#netResult').textContent=regime==='general'?'—':fmt(income-tax);$('#vatResult').textContent=$('#vat').value==='yes'?fmt(income*.16):fmt(0);if(regime==='general')$('#results').classList.add('disabled');else $('#results').classList.remove('disabled');}
-$('#calculate').addEventListener('click',calc);['income','rate','regime','vat'].forEach(id=>$('#'+id).addEventListener('change',calc));calc();
 
+function calc(){
+  const income = Math.max(0, Number($('#income').value) || 0);
+  const rate = Math.max(0, Math.min(100, Number($('#rate').value) || 0));
+  const regime = $('#regime').value;
+
+  let tax = 0;
+
+  if (regime === 'simplified') {
+    tax = income * rate / 100;
+  } else if (regime === 'self') {
+    tax = income * 0.04;
+  }
+
+  const vat = $('#vat').value === 'yes' ? income * 0.16 : 0;
+
+  $('#taxResult').textContent =
+    regime === 'general' ? 'Нужен отдельный расчёт' : fmt(tax);
+
+  $('#netResult').textContent =
+    regime === 'general' ? '—' : fmt(income - tax);
+
+  $('#vatResult').textContent = fmt(vat);
+
+  $('#results').classList.toggle('disabled', regime === 'general');
+
+  const note = $('#calcNote');
+  if (note) {
+    note.textContent =
+      'Расчёт ориентировочный. Социальные платежи, льготы и индивидуальные условия не включены. НДС рассчитывается отдельно и не означает, что ИП обязан его начислять.';
+  }
+}
+
+$('#calculate').addEventListener('click', calc);
+['income','rate','regime','vat'].forEach(id =>
+  $('#' + id).addEventListener('change', calc)
+);
+calc();
+                          
 async function sendQuestion(q){
   if(!q.trim()) return;
 
