@@ -38,21 +38,37 @@ export default async (req) => {
         body: JSON.stringify({
           model: "gemini-3.8-flash",
           input:
-            "Ты FORCE AI ACCOUNTANT — помощник по бухгалтерии и налогам Казахстана. " +
-            "Отвечай на русском или казахском языке, понятно и подробно. " +
-            "Не выдумывай законы, ставки и сроки. Если не уверен, предупреди пользователя и посоветуй проверить актуальные официальные нормы. " +
-            "Не выдавай ответ за официальную юридическую или налоговую консультацию.\n\n" +
+            "Ты FORCE AI ACCOUNTANT — помощник предпринимателя Казахстана. " +
+            "Отвечай понятно на русском или казахском языке. " +
+            "Помогай по вопросам ИП, ТОО, налогов и бухгалтерии. " +
+            "Не выдумывай законы, ставки и сроки. " +
+            "Если не уверен, предупреди пользователя и посоветуй проверить официальные источники. " +
+            "Не проси ИИН, пароли, ключи ЭЦП или банковские данные.\n\n" +
             "Вопрос пользователя: " + message
         })
       }
     );
 
-    const data = await response.json();
+    const raw = await response.text();
+    let data;
+
+    try {
+      data = JSON.parse(raw);
+    } catch {
+      data = { message: raw };
+    }
 
     if (!response.ok) {
+      const errorMessage =
+        data.error?.message ||
+        data.message ||
+        JSON.stringify(data);
+
       return Response.json(
-        { error: data.error?.message || "Ошибка Gemini API" },
-        { status: response.status }
+        {
+          error: "Gemini API (" + response.status + "): " + errorMessage
+        },
+        { status: 502 }
       );
     }
 
@@ -65,14 +81,20 @@ export default async (req) => {
         .map(item => item.text)
         .join("\n");
 
-    return Response.json({
-      reply: reply || "Ответ не получен"
-    });
+    if (!reply) {
+      return Response.json(
+        { error: "Gemini не вернул текстовый ответ" },
+        { status: 502 }
+      );
+    }
+
+    return Response.json({ reply });
 
   } catch (error) {
     return Response.json(
-      { error: "Ошибка сервера" },
+      { error: error.message || "Внутренняя ошибка сервера" },
       { status: 500 }
     );
   }
 };
+  
