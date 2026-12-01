@@ -86,6 +86,14 @@
       <div class="panel">
         <label data-i18n="docType">Тип документа</label><select id="docType"><option value="invoice">Счёт на оплату</option><option value="act">Акт выполненных работ</option><option value="request">Заявление / обращение (черновик)</option></select>
         <div class="form-grid">
+          <div>
+  <label for="socialBase">Доход для расчёта социальных платежей за месяц (₸)</label>
+  <input id="socialBase" type="number" min="0" placeholder="Введите сумму">
+  <small class="muted">
+    Укажите доход, который принимаете за базу для расчёта социальных платежей.
+    Платежи за сотрудников рассчитываются отдельно.
+  </small>
+          </div>
           <div><label data-i18n="company">Компания / ИП</label><input id="company" placeholder="Наименование"></div>
           <div><label data-i18n="client">Клиент</label><input id="client" placeholder="Наименование клиента"></div>
           <div><label data-i18n="service">Товар / услуга</label><input id="service" placeholder="Описание"></div>
