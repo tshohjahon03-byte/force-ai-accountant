@@ -59,15 +59,41 @@
       <div class="panel">
         <label data-i18n="regime">Налоговый режим</label>
         <select id="regime"><option value="simplified">Упрощённая декларация</option><option value="self">Самозанятый</option><option value="general">Общеустановленный режим — оценка не рассчитывается</option></select>
-        <div class="form-grid">
+        <div class="form-grid"><div>
+  <label for="socialBase">Доход для расчёта социальных платежей за месяц (₸)</label>
+  <input id="socialBase" type="number" min="0" placeholder="Введите сумму">
+  <small class="muted">
+    Укажите доходную базу для расчёта социальных платежей ИП.
+    Платежи за сотрудников рассчитываются отдельно.
+  </small>
+        </div>
           <div><label for="income" data-i18n="income">Доход за период (₸)</label><input id="income" type="number" min="0" value="1000000"></div>
           <div><label for="rate" data-i18n="rate">Ставка налога (%)</label><input id="rate" type="number" min="0" max="100" step="0.1" value="4"></div>
           <div><label for="period" data-i18n="period">Период</label><select id="period"><option value="6">Полугодие</option><option value="1">Месяц (оценка)</option></select></div>
           <div><label for="vat" data-i18n="vat">Добавить НДС к цене?</label><select id="vat"><option value="no">Нет</option><option value="yes">Да — 16%</option></select></div>
         </div>
         <button class="gold-btn" id="calculate" data-i18n="calculate">Рассчитать</button>
-        <div class="results" id="results"><div><small data-i18n="taxAmount">Расчётный налог</small><strong id="taxResult">40 000 ₸</strong></div><div><small data-i18n="afterTax">Остаток после налога</small><strong id="netResult">960 000 ₸</strong></div><div><small data-i18n="vatAmount">НДС сверху (если выбран)</small><strong id="vatResult">0 ₸</strong></div></div>
-        <p class="fineprint" data-i18n="taxDisclaimer">Расчёт упрощённый: не учитывает местные корректировки ставки, ограничения режима, льготы, удержания и индивидуальные обстоятельства. Ставка 4% является базовой для режима упрощённой декларации; маслихаты могут менять её в установленных пределах.</p>
+        <div class="results" id="results">
+  <div><small>Расчётный налог</small><strong id="taxResult">40 000 ₸</strong></div>
+  <div><small>Остаток после налога</small><strong id="netResult">960 000 ₸</strong></div>
+  <div><small>НДС сверху</small><strong id="vatResult">0 ₸</strong></div>
+</div>
+
+<div class="panel" style="margin-top:20px">
+  <h3 style="color:var(--gold2)">Социальные платежи ИП за себя</h3>
+  <p class="muted">Предварительный расчёт за выбранный период</p>
+  <div class="results">
+    <div><small>ОПВ — 10%</small><strong id="opvResult">—</strong></div>
+    <div><small>ОПВР — 3,5%</small><strong id="opvrResult">—</strong></div>
+    <div><small>Социальные отчисления — 5%</small><strong id="soResult">—</strong></div>
+    <div><small>ВОСМС</small><strong id="vosmsResult">—</strong></div>
+    <div><small>Всего социальных платежей</small><strong id="socialTotal">—</strong></div>
+  </div>
+</div>
+
+<p class="fineprint" data-i18n="taxDisclaimer">
+  Расчёт предварительный. Итоговые суммы зависят от правил расчёта и ограничений по каждому платежу.
+</p>
       </div>
     </section>
 
@@ -86,14 +112,7 @@
       <div class="panel">
         <label data-i18n="docType">Тип документа</label><select id="docType"><option value="invoice">Счёт на оплату</option><option value="act">Акт выполненных работ</option><option value="request">Заявление / обращение (черновик)</option></select>
         <div class="form-grid">
-          <div>
-  <label for="socialBase">Доход для расчёта социальных платежей за месяц (₸)</label>
-  <input id="socialBase" type="number" min="0" placeholder="Введите сумму">
-  <small class="muted">
-    Укажите доход, который принимаете за базу для расчёта социальных платежей.
-    Платежи за сотрудников рассчитываются отдельно.
-  </small>
-          </div>
+          
           <div><label data-i18n="company">Компания / ИП</label><input id="company" placeholder="Наименование"></div>
           <div><label data-i18n="client">Клиент</label><input id="client" placeholder="Наименование клиента"></div>
           <div><label data-i18n="service">Товар / услуга</label><input id="service" placeholder="Описание"></div>
@@ -129,6 +148,7 @@ function calc(){
   const income = Math.max(0, Number($('#income').value) || 0);
   const rate = Math.max(0, Math.min(100, Number($('#rate').value) || 0));
   const regime = $('#regime').value;
+  const socialBase = Math.max(0, Number($('#socialBase').value) || 0);
 
   let tax = 0;
 
