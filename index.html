@@ -118,18 +118,11 @@ document.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',(
 const fmt = n => new Intl.NumberFormat('ru-RU',{maximumFractionDigits:2}).format(n)+' ₸';
 function calc(){const income=Math.max(0,Number($('#income').value)||0),rate=Math.max(0,Math.min(100,Number($('#rate').value)||0));const regime=$('#regime').value;let tax=0;if(regime==='simplified')tax=income*rate/100;else if(regime==='self')tax=income*.04;$('#taxResult').textContent=regime==='general'?'Требуется расчёт специалиста':fmt(tax);$('#netResult').textContent=regime==='general'?'—':fmt(income-tax);$('#vatResult').textContent=$('#vat').value==='yes'?fmt(income*.16):fmt(0);if(regime==='general')$('#results').classList.add('disabled');else $('#results').classList.remove('disabled');}
 $('#calculate').addEventListener('click',calc);['income','rate','regime','vat'].forEach(id=>$('#'+id).addEventListener('change',calc));calc();
-const replies=[
-[/упрощ|910|декларац/i,'В 2026 году режим на основе упрощённой декларации доступен ИП и резидентам-юрлицам при соблюдении условий Налогового кодекса. Базовая ставка — 4% от объекта налогообложения, но маслихат может её корректировать. Период — полугодие. Декларация подаётся до 15-го числа второго месяца после полугодия, налог уплачивается до 25-го числа. Проверьте вид деятельности и ограничения режима.'],
-[/ип|индивидуальн.*предприним/i,'Для регистрации ИП в Казахстане обычно подают уведомление о начале деятельности через eGov/eLicense или приложение банка, выбирают вид деятельности и налоговый режим. Перед подачей проверьте актуальные условия и допустимость выбранного режима.'],
-[/тоо|тoo|товариществ/i,'Для ТОО понадобятся сведения об учредителях, наименование, юридический адрес, руководитель и решение/устав в зависимости от структуры. После регистрации нужно определить налоговый режим, учётную политику и обязанности по НДС и работникам.'],
-[/ндс|vat/i,'Базовая ставка НДС в Казахстане с 1 января 2026 года — 16%. Обязанность по постановке на учёт зависит от оборота, вида деятельности и исключений. Уточните ситуацию по официальным правилам КГД.'],
-[/документ|сч[её]т|акт/i,'В разделе «Документы» можно сформировать черновик счёта, акта или обращения. Перед использованием проверьте реквизиты, основания и требования контрагента.'],
 
 async function sendQuestion(q){
   if(!q.trim()) return;
 
   const log = $('#chatLog');
-
   const u = document.createElement('div');
   u.className = 'user-msg';
   u.textContent = q;
@@ -146,10 +139,8 @@ async function sendQuestion(q){
   try {
     const response = await fetch('/.netlify/functions/chat', {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({ message: q })
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({message: q})
     });
 
     const data = await response.json();
@@ -159,13 +150,13 @@ async function sendQuestion(q){
     }
 
     b.textContent = data.reply || 'Ответ не получен';
-
   } catch (error) {
     b.textContent = 'Ошибка: ' + error.message;
   }
 
   log.scrollTop = log.scrollHeight;
-    }
+}
+  
       $('#send').addEventListener('click',()=>sendQuestion($('#question').value));$('#question').addEventListener('keydown',e=>{if(e.key==='Enter')sendQuestion($('#question').value)});document.querySelectorAll('[data-question]').forEach(b=>b.addEventListener('click',()=>sendQuestion(b.dataset.question)));
 $('#makeDoc').addEventListener('click',()=>{const company=$('#company').value||'________________',client=$('#client').value||'________________',service=$('#service').value||'________________',amount=Number($('#amount').value)||0,date=new Date().toLocaleDateString('ru-RU');let out='';if($('#docType').value==='invoice')out=`СЧЁТ НА ОПЛАТУ\\nДата: ${date}\\nПоставщик: ${company}\\nПлательщик: ${client}\\nОснование: ${service}\\nСумма к оплате: ${fmt(amount)}\\n\\nРеквизиты и подписи: __________________`;else if($('#docType').value==='act')out=`АКТ ВЫПОЛНЕННЫХ РАБОТ (ЧЕРНОВИК)\\nДата: ${date}\\nИсполнитель: ${company}\\nЗаказчик: ${client}\\nВыполненные работы/услуги: ${service}\\nСтоимость: ${fmt(amount)}\\n\\nСтороны подтверждают выполнение и приёмку после проверки фактических обстоятельств.\\nПодписи: __________________`;else out=`ЗАЯВЛЕНИЕ / ОБРАЩЕНИЕ (ЧЕРНОВИК)\\nДата: ${date}\\nОт: ${company}\\nКому: ${client}\\n\\nТекст обращения по вопросу: ${service}\\n\\nПриложения: __________________\\nПодпись: __________________`;$('#docOutput').value=out;});
 $('#copyDoc').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#docOutput').value);$('#copyDoc').textContent='Скопировано ✓';setTimeout(()=>$('#copyDoc').textContent='Копировать текст',1800)}catch(e){$('#docOutput').select();document.execCommand('copy')}});
