@@ -60,12 +60,15 @@
         <label data-i18n="regime">Налоговый режим</label>
         <select id="regime"><option value="simplified">Упрощённая декларация</option><option value="self">Самозанятый</option><option value="general">Общеустановленный режим — оценка не рассчитывается</option></select>
         <div class="form-grid"><div>
-  <label for="socialBase">Доход для расчёта социальных платежей за месяц (₸)</label>
-  <input id="socialBase" type="number" min="0" placeholder="Введите сумму">
-  <small class="muted">
-    Укажите доходную базу для расчёта социальных платежей ИП.
-    Платежи за сотрудников рассчитываются отдельно.
-  </small>
+<label for="socialBase" data-i18n="socialBaseLabel">Доход для расчёта социальных платежей за месяц (₸)</label>
+
+<input id="socialBase" type="number" min="0"
+placeholder="Введите сумму" data-placeholder="socialBasePlaceholder">
+
+<small class="muted" data-i18n="socialBaseHint">
+  Укажите доходную базу для расчёта социальных платежей ИП.
+  Платежи за сотрудников рассчитываются отдельно.
+</small>
         </div>
           <div><label for="income" data-i18n="income">Доход за период (₸)</label><input id="income" type="number" min="0" value="1000000"></div>
           <div><label for="rate" data-i18n="rate">Ставка налога (%)</label><input id="rate" type="number" min="0" max="100" step="0.1" value="4"></div>
